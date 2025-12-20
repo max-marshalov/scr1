@@ -8,7 +8,7 @@ OUTPUT_ARCH( "riscv" )
 ENTRY(_start)
 
 MEMORY {
-  RAM (rwx) : ORIGIN = 0x0, LENGTH = 64K
+  RAM (rwx) : ORIGIN = 0x0, LENGTH = 1024K
 }
 
 STACK_SIZE = 1024;
@@ -18,7 +18,7 @@ CL_SIZE = 32;
 SECTIONS {
 
   /* code segment */
-  .text.init 0 : { 
+  .text.init 0x5100 : { 
     FILL(0);
     . = 0x100 - 12;
     SIM_EXIT = .;
@@ -29,6 +29,12 @@ SECTIONS {
     . = 0x100;
     PROVIDE(__TEXT_START__ = .);
     *(.text.init) 
+  } >RAM
+  
+  .text.start 0x3200:{
+    PROVIDE(__TEXT_END__ = .);
+    PROVIDE(__TEXT_START__ = .);
+    *(.text.start)
   } >RAM
 
   .text  : {
